@@ -1,0 +1,32 @@
+experiment_name: "Rezende_MNIST_Planar"
+device: "cpu"  # or "cpu"
+do: "eval"
+
+data:
+  dataset: "MNIST"
+  data_path: "./data"
+  download_data: False
+  batch_size: 100
+  validation_split: 0.2
+
+model:
+  n_layers: 3                       # number of hiddel layers of the VAE
+  n_flows: 10                       # Length of the flow chain (K)
+  input_dim: 784                    # Dimension of the input data (images, 28x28)
+  latent_dim: 40                    # Dimension of z
+  hidden_dim: [256, 128, 64]        # Hidden size of Encoder/Decoder MLPs
+  batch_size: 100                   # Batch size
+
+training:
+  n_epochs: 50
+  learning_rate: 0.0001             # Paper uses low LR (RMSProp/Adam)
+  log_interval: 100
+
+save:
+  load_pretrained: True
+  checkpoint_interval: 1
+  save_directory: "./checkpoints"
+  final_model_name: "model_final.pt"
+
+evaluation:
+    save_directory: "./images"

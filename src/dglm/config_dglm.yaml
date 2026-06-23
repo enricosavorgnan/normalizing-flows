@@ -1,0 +1,16 @@
+device: "cuda"
+random_seed: 42
+load_pretrained: True
+path_plot: "./plots_dglm/"
+
+model:
+  data_dim: 2
+  energies: [U1, U2, U3, U4]
+  n_flows: [2, 8, 16, 32]
+
+training:
+  n_epochs: 20000
+  batch_size: 8192
+  save_directory: "./checkpoints_dglm"
+
+
